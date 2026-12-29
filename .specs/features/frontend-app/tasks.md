@@ -11,7 +11,7 @@
 
 - [x] **S1** Next.js app served from Docker Compose - WEB-01, WEB-02, WEB-03, WEB-08, WEB-09, WEB-13
   Where: create-next-app 16.5.3 output at the root (TypeScript, ESLint, Tailwind, App Router, no `src/`, `@/*`, npm), `Dockerfile.dev` (`FROM mcr.microsoft.com/playwright:v1.66.1-noble`), `compose.yaml` (service `web`, port 4000, repository bind-mounted, `node_modules` in a named volume), `.dockerignore`, `.gitignore` gains `.specs/STATE.md`
-- [ ] **S2** Lint, typecheck and build in the container - WEB-07, WEB-14
+- [x] **S2** Lint, typecheck and build in the container - WEB-07, WEB-14
   Where: `package.json` script `typecheck` (`tsc --noEmit`)
 - [ ] **S3** Jest with Testing Library - WEB-05
   Where: `jest.config.ts` (`next/jest`, `testEnvironment: jsdom`, `e2e/` ignored), `jest.setup.ts` (`@testing-library/jest-dom`), `__tests__/page.test.tsx`, script `test`
