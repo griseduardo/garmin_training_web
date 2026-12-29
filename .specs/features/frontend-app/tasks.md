@@ -17,7 +17,7 @@
   Where: `jest.config.ts` (`next/jest`, `testEnvironment: jsdom`, `e2e/` ignored), `jest.setup.ts` (`@testing-library/jest-dom`), `__tests__/page.test.tsx`, script `test`
 - [x] **S4** Playwright end to end, with the Tailwind check - WEB-04, WEB-06, WEB-15
   Where: `playwright.config.ts` (Chromium project only, `webServer` starting the app on port 4000), `e2e/home.spec.ts`, script `test:e2e`, `test-results/` and `playwright-report/` ignored
-- [ ] **S5** CI workflow and CLAUDE.md - WEB-10, WEB-11, WEB-12
+- [x] **S5** CI workflow and CLAUDE.md - WEB-10, WEB-11, WEB-12
   Where: `.github/workflows/ci.yml`, `CLAUDE.md`
 
 ## Checks
@@ -51,8 +51,8 @@ Proof: `test "$(ls app | tr '\n' ' ')" = "favicon.ico globals.css layout.tsx pag
 **C9** - No `.env*` file is tracked and `.gitignore` ignores them (WEB-09)
 Proof: `test -z "$(git ls-files '.env*' '**/.env*')" && grep -qx '.env\*' .gitignore`
 
-**C10** - The CI workflow runs on push to `main` and on pull requests, through Docker Compose (WEB-10)
-Proof: `f=.github/workflows/ci.yml; grep -q 'pull_request' $f && grep -q 'main' $f && for c in 'docker compose build' 'npm run lint' 'npm run typecheck' 'npm test' 'npm run test:e2e' 'npm run build'; do grep -qF "$c" $f || exit 1; done`
+**C10** - The CI workflow runs on push to `main` and on pull requests, through Docker Compose, and builds only through Playwright (WEB-10)
+Proof: `f=.github/workflows/ci.yml; grep -q 'pull_request' $f && grep -q 'main' $f && for c in 'docker compose build' 'npm run lint' 'npm run typecheck' 'npm test' 'npm run test:e2e'; do grep -qF "$c" $f || exit 1; done && ! grep -qF 'npm run build' $f && grep -qF 'npm run build && npm run start' playwright.config.ts`
 
 **C11** - The CI workflow only reads and publishes nothing (WEB-11)
 Proof: `f=.github/workflows/ci.yml; grep -q 'contents: read' $f && ! grep -qiE ': *write|deploy|docker push|npm publish|gh release|secrets\.' $f`
@@ -71,6 +71,6 @@ Proof: `test -f jest.config.ts && test -f playwright.config.ts && test -f next.c
 
 ## Handoff
 
-**Settled mid-build:** 2026-12-29 - user: "ao executar S1, lmebrar que o nome da app é garmin_training_web" (spec Q12, WEB-01); user: "fazer rodar na porta 4000" (spec Q14, WEB-02, WEB-06); create-next-app 16.5.3 generates no `postcss.config.mjs`, so WEB-15 and C15 name only `eslint.config.mjs`
+**Settled mid-build:** 2026-12-29 - user: "ao executar S1, lmebrar que o nome da app é garmin_training_web" (spec Q12, WEB-01); user: "fazer rodar na porta 4000" (spec Q14, WEB-02, WEB-06); user: "pode tirar a de build" (spec Q15, WEB-10, C10); create-next-app 16.5.3 generates no `postcss.config.mjs`, so WEB-15 and C15 name only `eslint.config.mjs`
 **Dispatched:** none
 **Walked:** none

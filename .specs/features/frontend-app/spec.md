@@ -61,6 +61,7 @@ The Garmin training data served by garmin_training_data has no front end. A Next
 - Q11 TypeScript: "a app tem typescript tambgém" - criteria WEB-01, WEB-15
 - Q13 Node 26.15.1 from the Playwright image instead of the Node 24 of Q5: "Aceitar Node 26 (Recommended)" - criteria WEB-03
 - Q14 Port: "fazer rodar na porta 4000" - criteria WEB-02, WEB-06
+- Q15 Separate build step in CI, redundant with the build Playwright runs: "pode tirar a de build" - criteria WEB-10
 - Q12 App name: "lmebrar que o nome da app é garmin_training_web" - criteria WEB-01
 
 
@@ -124,7 +125,7 @@ The Garmin training data served by garmin_training_data has no front end. A Next
 
 **Acceptance Criteria**:
 
-1. **WEB-10** WHEN a commit is pushed to `main` or a pull request is opened or updated THEN the GitHub Actions workflow `.github/workflows/ci.yml` SHALL build the `web` service with Docker Compose and run lint, typecheck, Jest, Playwright and the build inside it, failing the run if any of them fails.
+1. **WEB-10** WHEN a commit is pushed to `main` or a pull request is opened or updated THEN the GitHub Actions workflow `.github/workflows/ci.yml` SHALL build the `web` service with Docker Compose and run lint, typecheck, Jest and Playwright inside it, with no separate build step because Playwright builds the app before its tests, failing the run if any of them fails.
 2. **WEB-11** The CI workflow SHALL hold only `contents: read` permission and SHALL NOT deploy, push, release or publish anything.
 3. **WEB-12** The repository SHALL hold a `CLAUDE.md` with an overview, the Docker Compose commands for start, lint, typecheck, Jest, Playwright and build, and the code conventions (English code, no comments, no secrets).
 4. **WEB-13** The repository SHALL track `.specs/`, and `.gitignore` SHALL ignore `.specs/STATE.md`.
