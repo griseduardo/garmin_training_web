@@ -13,7 +13,7 @@
   Where: create-next-app 16.5.3 output at the root (TypeScript, ESLint, Tailwind, App Router, no `src/`, `@/*`, npm), `Dockerfile.dev` (`FROM mcr.microsoft.com/playwright:v1.66.1-noble`), `compose.yaml` (service `web`, port 4000, repository bind-mounted, `node_modules` in a named volume), `.dockerignore`, `.gitignore` gains `.specs/STATE.md`
 - [x] **S2** Lint, typecheck and build in the container - WEB-07, WEB-14
   Where: `package.json` script `typecheck` (`tsc --noEmit`)
-- [ ] **S3** Jest with Testing Library - WEB-05
+- [x] **S3** Jest with Testing Library - WEB-05
   Where: `jest.config.ts` (`next/jest`, `testEnvironment: jsdom`, `e2e/` ignored), `jest.setup.ts` (`@testing-library/jest-dom`), `__tests__/page.test.tsx`, script `test`
 - [ ] **S4** Playwright end to end, with the Tailwind check - WEB-04, WEB-06, WEB-15
   Where: `playwright.config.ts` (Chromium project only, `webServer` starting the app on port 4000), `e2e/home.spec.ts`, script `test:e2e`, `test-results/` and `playwright-report/` ignored
