@@ -12,7 +12,7 @@
 - [x] **S1** Next.js app served from Docker Compose - WEB-01, WEB-02, WEB-03, WEB-08, WEB-09, WEB-13
   Where: create-next-app 16.5.3 output at the root (TypeScript, ESLint, Tailwind, App Router, no `src/`, `@/*`, npm), `Dockerfile.dev` (`FROM mcr.microsoft.com/playwright:v1.66.1-noble`), `compose.yaml` (service `web`, port 4000, repository bind-mounted, `node_modules` in a named volume), `.dockerignore`, `.gitignore` gains `.specs/STATE.md`
 - [x] **S2** Lint, typecheck and build in the container - WEB-07, WEB-14
-  Where: `package.json` script `typecheck` (`tsc --noEmit`)
+  Where: `package.json` script `typecheck` (`next typegen && tsc --noEmit`)
 - [x] **S3** Jest with Testing Library - WEB-05
   Where: `jest.config.ts` (`next/jest`, `testEnvironment: jsdom`, `e2e/` ignored), `jest.setup.ts` (`@testing-library/jest-dom`), `__tests__/page.test.tsx`, script `test`
 - [x] **S4** Playwright end to end, with the Tailwind check - WEB-04, WEB-06, WEB-15
@@ -43,7 +43,7 @@ Proof: run jest | renders the home page heading
 Proof: run e2e | shows the home page heading
 
 **C7** - Lint and typecheck pass in the container (WEB-07)
-Proof: `docker compose run --rm web bash -c "npm run lint && npm run typecheck" && grep -q '"typecheck": "tsc --noEmit"' package.json`
+Proof: `docker compose run --rm web bash -c "npm run lint && npm run typecheck" && grep -qF '"typecheck": "next typegen && tsc --noEmit"' package.json`
 
 **C8** - `app/` holds only the generated files (WEB-08)
 Proof: `test "$(ls app | tr '\n' ' ')" = "favicon.ico globals.css layout.tsx page.tsx " && test ! -e pages && test ! -e components`
@@ -71,6 +71,6 @@ Proof: `test -f jest.config.ts && test -f playwright.config.ts && test -f next.c
 
 ## Handoff
 
-**Settled mid-build:** 2026-12-29 - user: "ao executar S1, lmebrar que o nome da app é garmin_training_web" (spec Q12, WEB-01); user: "fazer rodar na porta 4000" (spec Q14, WEB-02, WEB-06); user: "pode tirar a de build" (spec Q15, WEB-10, C10); create-next-app 16.5.3 generates no `postcss.config.mjs`, so WEB-15 and C15 name only `eslint.config.mjs`
+**Settled mid-build:** 2026-12-29 - user: "ao executar S1, lmebrar que o nome da app é garmin_training_web" (spec Q12, WEB-01); user: "fazer rodar na porta 4000" (spec Q14, WEB-02, WEB-06); user: "pode tirar a de build" (spec Q15, WEB-10, C10); first CI run on GitHub failed at Typecheck: `LayoutProps` not found, because a fresh checkout has no `next-env.d.ts` nor route types; `typecheck` now runs `next typegen` first, as the Next.js 16 CLI docs advise for CI (WEB-07, C7); create-next-app 16.5.3 generates no `postcss.config.mjs`, so WEB-15 and C15 name only `eslint.config.mjs`
 **Dispatched:** 2026-12-29 - Verifier at `8eb955e` (diff empty tree..8eb955e) - returned PASS, no finding
 **Walked:** none

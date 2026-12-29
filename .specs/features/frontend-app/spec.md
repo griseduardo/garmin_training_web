@@ -79,7 +79,7 @@ The Garmin training data served by garmin_training_data has no front end. A Next
 2. **WEB-02** WHEN the developer runs `docker compose up` at the repository root THEN the system SHALL start the `web` service and answer `GET http://localhost:4000/` with HTTP status 200, the app listening on port 4000 inside the container and on the host, with no Node installed on the host.
 3. **WEB-03** The `web` service SHALL be built from `Dockerfile.dev` based on `mcr.microsoft.com/playwright:v1.66.1-noble` and its Node (26.15.1), and the same service SHALL run the dev server, Jest and Playwright.
 4. **WEB-04** WHEN the home page is loaded in a browser THEN the system SHALL apply the CSS of the Tailwind 4 utility classes the page uses.
-5. **WEB-07** WHEN `npm run lint` and `npm run typecheck` (`tsc --noEmit`) run in the `web` service THEN each SHALL exit with status 0.
+5. **WEB-07** WHEN `npm run lint` and `npm run typecheck` (`next typegen && tsc --noEmit`, so the Next.js route types exist on a fresh checkout) run in the `web` service THEN each SHALL exit with status 0.
 6. **WEB-08** The app SHALL contain no pages, routes or components besides the files create-next-app generates in `app/` (`layout.tsx`, `page.tsx`, `globals.css`, `favicon.ico`).
 7. **WEB-09** The repository SHALL NOT track any `.env*` file, and `.gitignore` SHALL ignore `.env*`.
 8. **WEB-14** WHEN `npm run build` runs in the `web` service THEN it SHALL exit with status 0.
