@@ -15,7 +15,7 @@
   Where: `package.json` script `typecheck` (`tsc --noEmit`)
 - [x] **S3** Jest with Testing Library - WEB-05
   Where: `jest.config.ts` (`next/jest`, `testEnvironment: jsdom`, `e2e/` ignored), `jest.setup.ts` (`@testing-library/jest-dom`), `__tests__/page.test.tsx`, script `test`
-- [ ] **S4** Playwright end to end, with the Tailwind check - WEB-04, WEB-06, WEB-15
+- [x] **S4** Playwright end to end, with the Tailwind check - WEB-04, WEB-06, WEB-15
   Where: `playwright.config.ts` (Chromium project only, `webServer` starting the app on port 4000), `e2e/home.spec.ts`, script `test:e2e`, `test-results/` and `playwright-report/` ignored
 - [ ] **S5** CI workflow and CLAUDE.md - WEB-10, WEB-11, WEB-12
   Where: `.github/workflows/ci.yml`, `CLAUDE.md`
