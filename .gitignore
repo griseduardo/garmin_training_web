@@ -42,6 +42,8 @@ next-env.d.ts
 
 # spec-driven local state
 .specs/STATE.md
+/.specs/features/*/proofs.md
+/.specs/features/*/verification.md
 
 # playwright
 /test-results/

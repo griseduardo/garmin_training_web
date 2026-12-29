@@ -72,5 +72,5 @@ Proof: `test -f jest.config.ts && test -f playwright.config.ts && test -f next.c
 ## Handoff
 
 **Settled mid-build:** 2026-12-29 - user: "ao executar S1, lmebrar que o nome da app é garmin_training_web" (spec Q12, WEB-01); user: "fazer rodar na porta 4000" (spec Q14, WEB-02, WEB-06); user: "pode tirar a de build" (spec Q15, WEB-10, C10); create-next-app 16.5.3 generates no `postcss.config.mjs`, so WEB-15 and C15 name only `eslint.config.mjs`
-**Dispatched:** none
+**Dispatched:** 2026-12-29 - Verifier at `8eb955e` (diff empty tree..8eb955e) - returned PASS, no finding
 **Walked:** none

@@ -24,7 +24,7 @@ Run every command from the repository root.
 - `app` - App Router pages, layout and global styles.
 - `__tests__` - Jest and Testing Library tests (`*.test.tsx`).
 - `e2e` - Playwright tests (`*.spec.ts`); Playwright builds and starts the app on port 4000 by itself.
-- `.specs` - spec-driven feature specs; the decision log `.specs/STATE.md` is a local file that git ignores.
+- `.specs` - spec-driven feature specs; the decision log `.specs/STATE.md` and each feature's `proofs.md` and `verification.md` are local files that git ignores.
 
 ## Conventions
 
@@ -35,4 +35,4 @@ Run every command from the repository root.
 - Tests check what the user sees, through Testing Library queries and Playwright locators by role and text.
 - Test names describe the behaviour in plain words and never carry a requirement ID tag such as `WEB-05`.
 - Never read, print or commit `.env` files or any key, token or credential.
-- `.specs/` is tracked in git and committed with the code of each slice, except `.specs/STATE.md`, which git ignores.
+- `.specs/` is tracked in git and committed with the code of each slice, except `.specs/STATE.md` and each feature's `proofs.md` and `verification.md`, which git ignores.
