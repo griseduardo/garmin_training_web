@@ -1,0 +1,11 @@
+FROM mcr.microsoft.com/playwright:v1.66.1-noble
+
+ENV HOME=/tmp \
+    NEXT_TELEMETRY_DISABLED=1
+
+WORKDIR /app
+
+RUN mkdir -p /app/node_modules /app/.next && chmod 777 /app/node_modules /app/.next
+
+ENTRYPOINT ["bin/docker-dev-entrypoint"]
+CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0", "--port", "4000"]

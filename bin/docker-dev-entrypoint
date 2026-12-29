@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+lockfile_hash=$(sha256sum package-lock.json | cut -d ' ' -f 1)
+installed_hash_file=node_modules/.package-lock.sha256
+
+if [ "$(cat "$installed_hash_file" 2>/dev/null)" != "$lockfile_hash" ]; then
+  npm install --no-audit --no-fund
+  echo "$lockfile_hash" > "$installed_hash_file"
+fi
+
+exec "$@"
