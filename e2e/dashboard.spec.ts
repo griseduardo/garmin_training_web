@@ -43,7 +43,8 @@ test("stacks the dashboard cards on mobile and places them side by side on deskt
 }) => {
   await setBackendScenario(request, { body: activitiesInEveryMonth });
   await page.goto("/");
-  const cards = page.getByRole("main").locator("section");
+  await expect(page.getByRole("group", { name: "Distância por mês" })).toBeVisible();
+  const cards = page.getByRole("main").locator("section:visible");
   await expect(cards).toHaveCount(2);
   const [activityCard, monthCard] = await cards.all();
 
