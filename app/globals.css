@@ -12,6 +12,14 @@
   --card-title: #1e3a8a;
   --secondary-text: #526077;
   --bar: #2563eb;
+  --slice-1: #257de0;
+  --slice-2: #f47230;
+  --slice-3: #00b894;
+  --slice-4: #f2a600;
+  --slice-5: #ee7fac;
+  --slice-6: #008a17;
+  --slice-7: #6a4ce2;
+  --slice-8: #ec4647;
 }
 
 @theme inline {
@@ -26,6 +34,14 @@
   --color-card-title: var(--card-title);
   --color-secondary-text: var(--secondary-text);
   --color-bar: var(--bar);
+  --color-slice-1: var(--slice-1);
+  --color-slice-2: var(--slice-2);
+  --color-slice-3: var(--slice-3);
+  --color-slice-4: var(--slice-4);
+  --color-slice-5: var(--slice-5);
+  --color-slice-6: var(--slice-6);
+  --color-slice-7: var(--slice-7);
+  --color-slice-8: var(--slice-8);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -43,6 +59,14 @@
     --card-title: #bfdbfe;
     --secondary-text: #a3b1c9;
     --bar: #3b82f6;
+    --slice-1: #338ced;
+    --slice-2: #e76624;
+    --slice-3: #00a888;
+    --slice-4: #d28e05;
+    --slice-5: #e24d8b;
+    --slice-6: #0aac23;
+    --slice-7: #9887ef;
+    --slice-8: #eb6263;
   }
 }
 

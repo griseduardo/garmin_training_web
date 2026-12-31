@@ -17,7 +17,7 @@ Playwright runs the production build before its tests, so the `Build` line has n
   Where: `components/Card.tsx`, `app/components/preview/page.tsx`, `__tests__/Card.test.tsx`, `e2e/preview.spec.ts`
 - [x] **S3** Vertical bar chart, shown in the preview - UI-11..17
   Where: `components/BarChart.tsx`, `components/ChartTooltip.tsx`, `lib/charts/`, `__tests__/BarChart.test.tsx`
-- [ ] **S4** Pie chart, shown in the preview - UI-18..24
+- [x] **S4** Pie chart, shown in the preview - UI-18..24
   Where: `components/PieChart.tsx`, `lib/charts/pieGeometry.ts`, `__tests__/PieChart.test.tsx`
 - [ ] **S5** Complete preview, responsive in both themes - UI-01, UI-25, UI-27, UI-28, UI-30
   Where: `app/components/preview/page.tsx`, `e2e/preview.spec.ts`, `CLAUDE.md` (overview and layout list)

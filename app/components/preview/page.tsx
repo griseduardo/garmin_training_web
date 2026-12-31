@@ -1,5 +1,6 @@
 import BarChart from "@/components/BarChart";
 import Card from "@/components/Card";
+import PieChart from "@/components/PieChart";
 
 const monthlyDistances = [
   { label: "Jan", value: 82 },
@@ -16,6 +17,13 @@ const monthlyDistances = [
   { label: "Dez", value: 63 },
 ];
 
+const distancesByActivity = [
+  { label: "Corrida", value: 458 },
+  { label: "Ciclismo", value: 258 },
+  { label: "Natação", value: 143 },
+  { label: "Caminhada", value: 95 },
+];
+
 export default function ComponentsPreview() {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-6">
@@ -26,6 +34,7 @@ export default function ComponentsPreview() {
       </Card>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <BarChart title="Distância por mês" unit="km" items={monthlyDistances} />
+        <PieChart title="Distância por atividade" unit="km" items={distancesByActivity} />
       </div>
     </main>
   );
