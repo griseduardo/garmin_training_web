@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const unknownAddress = "/unknown-address";
 
 test("shows the header and the footer on every page", async ({ page }) => {
-  for (const address of ["/", unknownAddress]) {
+  for (const address of ["/", "/components/preview", unknownAddress]) {
     await page.goto(address);
 
     const header = page.getByRole("banner");

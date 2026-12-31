@@ -7,6 +7,9 @@
   --header-text: #ffffff;
   --footer: #eff6ff;
   --footer-text: #1e3a8a;
+  --card: #ffffff;
+  --card-border: #bfdbfe;
+  --card-title: #1e3a8a;
 }
 
 @theme inline {
@@ -16,6 +19,9 @@
   --color-header-text: var(--header-text);
   --color-footer: var(--footer);
   --color-footer-text: var(--footer-text);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-card-title: var(--card-title);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -28,6 +34,9 @@
     --header-text: #ffffff;
     --footer: #0f1a30;
     --footer-text: #bfdbfe;
+    --card: #111c33;
+    --card-border: #1e3a8a;
+    --card-title: #bfdbfe;
   }
 }
 

@@ -13,7 +13,7 @@ Playwright runs the production build before its tests, so the `Build` line has n
 
 - [x] **S1** Header and footer in the blue design on every page - UI-02..08, UI-29
   Where: `app/globals.css`, `app/layout.tsx`, `components/Header.tsx`, `components/NavLinks.tsx`, `components/Footer.tsx`, `__tests__/Header.test.tsx`, `__tests__/Footer.test.tsx`, `e2e/layout.spec.ts`
-- [ ] **S2** Card and the preview page with its notice - UI-09, UI-10, UI-26
+- [x] **S2** Card and the preview page with its notice - UI-09, UI-10, UI-26
   Where: `components/Card.tsx`, `app/components/preview/page.tsx`, `__tests__/Card.test.tsx`, `e2e/preview.spec.ts`
 - [ ] **S3** Vertical bar chart, shown in the preview - UI-11..17
   Where: `components/BarChart.tsx`, `components/ChartTooltip.tsx`, `lib/charts/`, `__tests__/BarChart.test.tsx`
