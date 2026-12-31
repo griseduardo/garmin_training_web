@@ -50,6 +50,13 @@ const marksOf = (title: string) =>
     .getAllByRole("img")
     .map((mark) => mark.getAttribute("aria-label"));
 
+function expectFailureInBothCards() {
+  for (const title of ["Distância por atividade", "Distância por mês"]) {
+    expect(cardOf(title).getByText("Não foi possível carregar os dados")).toBeInTheDocument();
+  }
+  expect(screen.queryByRole("img")).not.toBeInTheDocument();
+}
+
 describe("DashboardCharts", () => {
   it("sums the distance of each type in kilometres from the largest", async () => {
     await renderChartsWith([
@@ -139,7 +146,24 @@ describe("DashboardCharts", () => {
   ])("shows the failure notice and no chart for $problem", async ({ body }) => {
     await renderChartsWith(body);
 
-    expect(screen.getAllByText("Não foi possível carregar os dados").length).toBeGreaterThan(0);
-    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    expectFailureInBothCards();
+  });
+
+  it("shows the failure notice and no chart when the backend cannot be reached", async () => {
+    const reachableAddress = process.env.BACKEND_URL;
+    process.env.BACKEND_URL = "http://localhost:1";
+    render(await DashboardCharts());
+    process.env.BACKEND_URL = reachableAddress;
+
+    expectFailureInBothCards();
+  });
+
+  it("shows the failure notice and no chart when the backend address is missing", async () => {
+    const reachableAddress = process.env.BACKEND_URL;
+    delete process.env.BACKEND_URL;
+    render(await DashboardCharts());
+    process.env.BACKEND_URL = reachableAddress;
+
+    expectFailureInBothCards();
   });
 });

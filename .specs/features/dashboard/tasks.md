@@ -17,7 +17,7 @@ Until S1 creates `playwright.dev.config.ts`, `Run dev` has nothing to run. Lint 
   Gate also runs: the `Run dev` line
 - [x] **S2** The bars show the distance of each month of the current year - DASH-04, DASH-10..14, DASH-20, DASH-22, DASH-23
   Where: `lib/dashboard/distanceByMonth.ts`, `lib/dashboard/currentYear.ts`, `lib/dashboard/chartTitles.ts`, `components/ChartGrid.tsx`, `components/DashboardCharts.tsx`, `app/components/preview/page.tsx`, `components/BarChart.tsx`, `lib/charts/`, `jest.setup.ts`
-- [ ] **S3** Loading, empty and failure are told apart, with fresh data on each opening - DASH-06, DASH-15..17
+- [x] **S3** Loading, empty and failure are told apart, with fresh data on each opening - DASH-06, DASH-15..17
   Where: `components/DashboardNotice.tsx`, `lib/backend/`
 - [ ] **S4** The header says Dashboard - DASH-01..03
   Where: `components/NavLinks.tsx`, `__tests__/Header.test.tsx`, `e2e/layout.spec.ts`

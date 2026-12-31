@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import {
   activitiesInEveryMonth,
   detailedActivities,
@@ -79,6 +79,68 @@ for (const width of [375, 768, 1024, 1280]) {
     });
   });
 }
+
+const chartNames = ["Distância por atividade", "Distância por mês"];
+
+async function expectMessageInBothCards(page: Page, message: string) {
+  const cards = page.getByRole("main").locator("section:visible");
+  await expect(cards).toHaveText(
+    chartNames.map((name) => `${name}${message}`),
+    { timeout: 8000 },
+  );
+  await expect(page.getByRole("main").getByRole("img")).toHaveCount(0);
+}
+
+test("shows the loading message while the backend answers", async ({ page, request }) => {
+  await setBackendScenario(request, { body: detailedActivities, delayMs: 2000 });
+  await page.goto("/", { waitUntil: "commit" });
+
+  await expect(page.getByRole("heading", { level: 1, name: "Dashboard" })).toBeVisible();
+  await expectMessageInBothCards(page, "Carregando dados…");
+  await expect(page.getByRole("img", { name: /^running/ })).toBeVisible();
+  await expect(page.getByText("Carregando dados…")).toHaveCount(0);
+});
+
+test("shows the empty message when there are no activities", async ({ page, request }) => {
+  await setBackendScenario(request, { body: [] });
+  await page.goto("/");
+
+  await expectMessageInBothCards(page, "Sem dados para exibir");
+});
+
+const backendFailures = [
+  { name: "with an error status", scenario: { status: 500, body: detailedActivities } },
+  { name: "with a body that is not a list", scenario: { body: { error: "unexpected" } } },
+  { name: "by taking longer than five seconds", scenario: { body: detailedActivities, delayMs: 6000 } },
+];
+
+for (const { name, scenario } of backendFailures) {
+  test(`shows the failure notice when the backend fails ${name}`, async ({ page, request }) => {
+    await setBackendScenario(request, scenario);
+    await page.goto("/", { waitUntil: "commit" });
+
+    await expectMessageInBothCards(page, "Não foi possível carregar os dados");
+  });
+}
+
+test("shows the current activities on every opening", async ({ page, request }) => {
+  const [activity] = detailedActivities;
+  const setDistance = (distance: number) =>
+    setBackendScenario(request, { body: [{ ...activity, distance }] });
+
+  await setDistance(1000);
+  await page.goto("/");
+  await expect(page.getByRole("img", { name: "running: 1 km (100%)" })).toBeVisible();
+
+  await setDistance(2000);
+  await page.reload();
+  await expect(page.getByRole("img", { name: "running: 2 km (100%)" })).toBeVisible();
+
+  await page.goto("/components/preview");
+  await setDistance(3000);
+  await page.getByRole("link", { name: "Garmin Training" }).click();
+  await expect(page.getByRole("img", { name: "running: 3 km (100%)" })).toBeVisible();
+});
 
 test("sends only the chart totals to the browser", async ({ page, request }) => {
   const receivedBodies: Promise<string>[] = [];
