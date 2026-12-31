@@ -1,6 +1,6 @@
 # Dashboard Specification
 
-**Approved**: 2026-12-31 - user: "Aprovo a spec"; the "Outros" exception and the Back button, same day - user: "Sim, usar Outros (Recommended)", "Pode ficar assim (Recommended)"
+**Approved**: 2026-12-31 - user: "Aprovo a spec"; the "Outros" exception and the Back button, same day - user: "Sim, usar Outros (Recommended)", "Pode ficar assim (Recommended)"; the month chart without scroll, same day - user: "sem scroll em tudo, sem /26, manter valor com decimal, sem em 2026 (depois vejo tratamento)"
 
 ## Problem Statement
 
@@ -18,6 +18,7 @@ The home page is still the one create-next-app generates, and the app shows no r
 | ------- | ------ |
 | Changes to garmin_training_data | Issue #6 changes only the front end |
 | Portuguese names for the activity types | Q2: the translation will be made in garmin_training_data; until then the page shows the key the backend answers |
+| Showing which year the months belong to | Q13: the user decides later |
 | Months of previous years in the bar chart | Q6: only the current year |
 | Starting a Garmin sync from the page | Q8: the dashboard only reads |
 | Deploying the app or choosing a production backend address | Issue #6 defines only the local environment |
@@ -53,10 +54,8 @@ The home page is still the one create-next-app generates, and the app shows no r
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
 | Order of the pie slices | Largest distance first | Makes the legend read as a ranking | y - Q10 |
-| Month label | `Jan/26` | Tells the reader which year the chart covers | y - Q10 |
 | Period of the pie chart | The whole history | Q6 limits only the months | y - Q10 |
 | Clock that decides the current year | Brasília time (`America/Sao_Paulo`) | The container runs in UTC and would change the year three hours early | y - Q10 |
-| Where the bar chart opens when the months do not fit | Scrolled to the most recent month | Twelve months do not fit in the card, on desktop or mobile | y - Q10 |
 | Time limit for the backend | 5 seconds, then the failure notice | The backend reads only its own database | y - Q10 |
 | While the data loads | The page title and the two card titles appear at once, each card with "Carregando dados…" | The page does not stay blank while the backend answers | y - Q10 |
 | An activity with an unexpected format | The whole answer counts as a failure | Skipping it would leave an activity out of the totals (N2) | y - Q10 |
@@ -74,9 +73,10 @@ The home page is still the one create-next-app generates, and the app shows no r
 - Q7 When the data is read: "A cada abertura (Recommended)" - criteria DASH-06
 - Q9 Unit of the distance: "distância está em metros, converter para kilometros no front" - criteria DASH-07, DASH-10
 - Q8 What must never happen: "Falha parecer vazio (Recommended),Soma errada (Recommended),Dados pessoais vazarem (Recommended),Alterar o backend (Recommended)" - criteria DASH-07, DASH-10, DASH-13, DASH-17, DASH-18, DASH-19
-- Q10 The eight defaults listed with the spec, the pie over the whole history included: "Aprovo a spec" - criteria DASH-07, DASH-12, DASH-15, DASH-17, DASH-22, DASH-23; Assumptions
+- Q10 The eight defaults listed with the spec, the pie over the whole history included: "Aprovo a spec" - criteria DASH-07, DASH-15, DASH-17, DASH-22; Assumptions; the month label and the scroll were replaced by Q13
 - Q11 More than 8 types are grouped in "Outros": "Sim, usar Outros (Recommended)" - criteria DASH-07, DASH-21
 - Q12 The Back button may show the data of the last opening: "Pode ficar assim (Recommended)" - criteria DASH-06
+- Q13 The horizontal scroll of the month chart: "achei que ficou ruim com scroll horizontal no segundo gráfico", then "sem scroll em tudo, sem /26, manter valor com decimal, sem em 2026 (depois vejo tratamento)" - criteria DASH-12, DASH-23, Out of Scope
 
 ## User Stories
 
@@ -126,13 +126,13 @@ The home page is still the one create-next-app generates, and the app shows no r
 
 1. **DASH-10** The bar chart SHALL show, for each month of the current year with activities, the sum of `distance` of its activities converted from metres to kilometres, from the oldest month to the most recent.
 2. **DASH-11** IF a month between the first and the last month of the current year with activities has none THEN the bar chart SHALL show it with the value 0.
-3. **DASH-12** The bar chart SHALL label each month with its short Portuguese name and two-digit year, such as `Jan/26`.
+3. **DASH-12** The bar chart SHALL label each month with its short Portuguese name, such as `Jan`, and without the year.
 4. **DASH-13** The app SHALL take the month of an activity from the text of `start_time_local`, whatever the time zone of the server or of the browser.
 5. **DASH-14** IF an activity has a `null` distance THEN the app SHALL count it as 0.
 6. **DASH-22** IF no activity is from the current year THEN the bar chart SHALL show "Sem dados para exibir", while the pie chart still shows the history.
-7. **DASH-23** WHEN the months do not fit in the card THEN the bar chart SHALL open scrolled to the most recent month.
+7. **DASH-23** WHILE the window is 375 px wide or wider the bar chart SHALL show every month without horizontal scroll, each value with at most one decimal place and no value over another.
 
-**Independent Test**: In 2026, with activities at `2026-01-31 23:30:00` and `2026-03-01 00:10:00`, the bars are Jan/26, Fev/26 with 0, and Mar/26.
+**Independent Test**: In 2026, with activities at `2026-01-31 23:30:00` and `2026-03-01 00:10:00`, the bars are Jan, Fev with 0, and Mar.
 
 ---
 

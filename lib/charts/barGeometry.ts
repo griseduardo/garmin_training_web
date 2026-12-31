@@ -7,6 +7,7 @@ export type BarGeometry = {
   width: number;
   height: number;
   bandWidth: number;
+  hasUprightValues: boolean;
   plotLeft: number;
   plotBottom: number;
   ticks: { value: number; y: number }[];
@@ -15,14 +16,17 @@ export type BarGeometry = {
 
 const PLOT_HEIGHT = 160;
 const PLOT_TOP = 20;
-const PLOT_BOTTOM = PLOT_TOP + PLOT_HEIGHT;
 const LABEL_ROW_HEIGHT = 24;
 const BAR_WIDTH = 24;
+const LARGEST_BAR_SHARE = 0.7;
 const MINIMUM_BAND_WIDTH = 40;
 const CHARACTER_WIDTH = 7;
 const TEXT_SPACING = 12;
+const VALUE_OUTLINE_WIDTH = 4;
 
-const estimatedTextWidth = (text: string) => text.length * CHARACTER_WIDTH + TEXT_SPACING;
+const textLength = (text: string) => text.length * CHARACTER_WIDTH;
+
+const estimatedTextWidth = (text: string) => textLength(text) + TEXT_SPACING;
 
 function axisMaximum(values: number[]) {
   const largest = Math.max(1, ...values);
@@ -34,31 +38,37 @@ function axisMaximum(values: number[]) {
   return Math.min(roundMaximum ?? largest, Number.MAX_VALUE);
 }
 
-export function barGeometry(items: ChartItem[]): BarGeometry {
+export function barGeometry(items: ChartItem[], availableWidth = Infinity): BarGeometry {
   const maximum = axisMaximum(items.map(({ value }) => value));
   const heightOf = (value: number) => (value / maximum) * PLOT_HEIGHT;
   const tickValues = [0, maximum / 2, maximum];
   const plotLeft = Math.max(...tickValues.map((value) => estimatedTextWidth(formatNumber(value))));
-  const bandWidth = Math.max(
+  const naturalBandWidth = Math.max(
     MINIMUM_BAND_WIDTH,
     ...items.flatMap(({ label, value }) => [
       estimatedTextWidth(label),
       estimatedTextWidth(formatNumber(value)),
     ]),
   );
+  const bandWidth = Math.min(naturalBandWidth, (availableWidth - plotLeft) / items.length);
+  const barWidth = Math.min(BAR_WIDTH, bandWidth * LARGEST_BAR_SHARE);
+  const longestValue = Math.max(...items.map(({ value }) => textLength(formatNumber(value))));
+  const hasUprightValues = longestValue + VALUE_OUTLINE_WIDTH > bandWidth;
+  const plotBottom = PLOT_HEIGHT + (hasUprightValues ? longestValue + TEXT_SPACING : PLOT_TOP);
 
   return {
     width: plotLeft + items.length * bandWidth,
-    height: PLOT_BOTTOM + LABEL_ROW_HEIGHT,
+    height: plotBottom + LABEL_ROW_HEIGHT,
     bandWidth,
+    hasUprightValues,
     plotLeft,
-    plotBottom: PLOT_BOTTOM,
-    ticks: tickValues.map((value) => ({ value, y: PLOT_BOTTOM - heightOf(value) })),
+    plotBottom,
+    ticks: tickValues.map((value) => ({ value, y: plotBottom - heightOf(value) })),
     bars: items.map((item, index) => ({
       item,
-      x: plotLeft + index * bandWidth + (bandWidth - BAR_WIDTH) / 2,
-      y: PLOT_BOTTOM - heightOf(item.value),
-      width: BAR_WIDTH,
+      x: plotLeft + index * bandWidth + (bandWidth - barWidth) / 2,
+      y: plotBottom - heightOf(item.value),
+      width: barWidth,
       height: heightOf(item.value),
     })),
   };

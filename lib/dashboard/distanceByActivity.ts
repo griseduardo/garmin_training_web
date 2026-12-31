@@ -1,7 +1,6 @@
 import type { Activity } from "@/lib/backend/parseActivities";
 import type { ChartItem } from "@/lib/charts/chartItem";
-
-const METRES_PER_KILOMETRE = 1000;
+import { kilometresFrom } from "@/lib/dashboard/kilometres";
 
 export function distanceByActivity(activities: Activity[]): ChartItem[] {
   const metresByType = new Map<string, number>();
@@ -10,6 +9,6 @@ export function distanceByActivity(activities: Activity[]): ChartItem[] {
   }
 
   return [...metresByType]
-    .map(([label, metres]) => ({ label, value: metres / METRES_PER_KILOMETRE }))
+    .map(([label, metres]) => ({ label, value: kilometresFrom(metres) }))
     .sort((left, right) => right.value - left.value || left.label.localeCompare(right.label));
 }

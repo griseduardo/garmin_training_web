@@ -15,14 +15,14 @@ Until S1 creates `playwright.dev.config.ts`, `Run dev` has nothing to run. Lint 
 - [x] **S1** The pie shows the distance of each type, read from the backend - DASH-05, DASH-07, DASH-18, DASH-19, DASH-21
   Where: `compose.yaml`, `playwright.config.ts`, `playwright.dev.config.ts`, `.github/workflows/ci.yml` (runs the dev check), `lib/backend/`, `lib/dashboard/distanceByActivity.ts`, `components/DashboardCharts.tsx`, `app/page.tsx`, `e2e/support/stubBackend.ts`, `e2e/dashboard.spec.ts`, `e2e/dev/`, `e2e/home.spec.ts`, `__tests__/page.test.tsx`
   Gate also runs: the `Run dev` line
-- [ ] **S2** The bars show the distance of each month of the current year - DASH-04, DASH-10..14, DASH-22
-  Where: `lib/dashboard/distanceByMonth.ts`, `lib/dashboard/currentYear.ts`, `lib/dashboard/chartTitles.ts`, `components/DashboardCharts.tsx`
+- [x] **S2** The bars show the distance of each month of the current year - DASH-04, DASH-10..14, DASH-20, DASH-22, DASH-23
+  Where: `lib/dashboard/distanceByMonth.ts`, `lib/dashboard/currentYear.ts`, `lib/dashboard/chartTitles.ts`, `components/ChartGrid.tsx`, `components/DashboardCharts.tsx`, `app/components/preview/page.tsx`, `components/BarChart.tsx`, `lib/charts/`, `jest.setup.ts`
 - [ ] **S3** Loading, empty and failure are told apart, with fresh data on each opening - DASH-06, DASH-15..17
-  Where: `components/DashboardNotice.tsx`, `components/ChartGrid.tsx`, `lib/backend/`
+  Where: `components/DashboardNotice.tsx`, `lib/backend/`
 - [ ] **S4** The header says Dashboard - DASH-01..03
   Where: `components/NavLinks.tsx`, `__tests__/Header.test.tsx`, `e2e/layout.spec.ts`
-- [ ] **S5** Final reading of the charts, on mobile and desktop - DASH-08, DASH-09, DASH-20, DASH-23
-  Where: `components/BarChart.tsx`, `lib/dashboard/distanceByActivity.ts`, `app/components/preview/page.tsx`, `CLAUDE.md` (backend, `BACKEND_URL`, layout list)
+- [ ] **S5** Types without distance left out, legend and tooltip proven - DASH-08, DASH-09
+  Where: `lib/dashboard/distanceByActivity.ts`, `CLAUDE.md` (backend, `BACKEND_URL`, layout list)
 
 ## Checks
 
@@ -61,8 +61,8 @@ Proof: run jest | sums the distance of each month of the year in kilometres
 **C11** - A month without activities is 0 (DASH-11)
 Proof: run jest | fills a month without activities with zero
 
-**C12** - Months carry the short name and the year (DASH-12)
-Proof: run jest | labels each month with its short name and year
+**C12** - Months carry the short name (DASH-12)
+Proof: run jest | labels each month with its short name
 
 **C13** - The month comes from the local text (DASH-13)
 Proof: run jest | keeps the month of the local start time at the month limits
@@ -97,11 +97,11 @@ Proof: run jest | names each type with the key of the backend
 **C23** - A year without activities empties only the bars (DASH-22)
 Proof: run e2e | keeps the pie when the current year has no activities
 
-**C24** - The bars open at the most recent month (DASH-23)
-Proof: run e2e | opens the months at the most recent one
+**C24** - The twelve months fit without scroll (DASH-23)
+Proof: run e2e | fits the twelve months in the card without scrolling
 
 ## Handoff
 
-**Settled mid-build:** none
+**Settled mid-build:** 2026-12-31, after S2 was shown - user: "mudar para layout de dois gráficos por linha na versão desktop"; DASH-20 already asks for it and moved from S5 to S2. The month chart without scroll (spec Q13) moved DASH-23 to S2 too
 **Dispatched:** none
 **Walked:** none

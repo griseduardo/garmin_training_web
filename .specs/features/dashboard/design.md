@@ -39,7 +39,7 @@ sequenceDiagram
 | Component | Location | How to Use |
 | --- | --- | --- |
 | `PieChart` | `components/PieChart.tsx` | Unchanged: its legend and tooltip already are DASH-09, and it groups past 8 items (UI-21) |
-| `BarChart` | `components/BarChart.tsx` | Gains one optional prop, `startsAtEnd` |
+| `BarChart` | `components/BarChart.tsx` | Gains one optional prop, `fitsCard` |
 | `Card` | `components/Card.tsx` | Holds the loading and failure texts |
 | Empty message | `lib/charts/chartDataStatus.ts` | Both charts already show it for an empty list (DASH-16, DASH-22) |
 | Two-column grid | `app/components/preview/page.tsx` | Same classes, `grid grid-cols-1 gap-4 lg:grid-cols-2` |
@@ -68,7 +68,7 @@ sequenceDiagram
 ### DashboardCharts
 
 - **Location**: `components/DashboardCharts.tsx`, an async Server Component with no props
-- **Order**: `await connection()`, so the build never calls the backend; `readDashboardTotals(currentYear(new Date()))`; on failure `<DashboardNotice message="Não foi possível carregar os dados" />`; otherwise a `ChartGrid` with `PieChart` and `BarChart startsAtEnd`, both with the unit `km`
+- **Order**: `await connection()`, so the build never calls the backend; `readDashboardTotals(currentYear(new Date()))`; on failure `<DashboardNotice message="Não foi possível carregar os dados" />`; otherwise a `ChartGrid` with `PieChart` and `BarChart fitsCard`, both with the unit `km`
 
 ### DashboardNotice
 
@@ -83,7 +83,7 @@ sequenceDiagram
 ### BarChart
 
 - **Location**: `components/BarChart.tsx`
-- **Change**: `startsAtEnd?: boolean`, false by default, so the preview does not change. When true, a layout effect sets the scroll box's `scrollLeft` to its `scrollWidth` when the chart mounts
+- **Change**: `fitsCard?: boolean`, false by default, so the preview keeps its scroll (UI-28). When true, `lib/charts/useElementWidth.ts` measures the box with a `ResizeObserver` and `barGeometry(items, availableWidth)` narrows the columns to fit. When the longest value is wider than a column, every value is drawn upright above its bar and the plot leaves room for it
 
 ### Backend reading
 

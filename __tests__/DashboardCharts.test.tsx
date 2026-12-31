@@ -7,8 +7,21 @@ jest.mock("next/server", () => ({ connection: async () => undefined }));
 
 const activity = { type_key: "running", start_time_local: "2026-03-10 07:00:00", distance: 1000 };
 
+const lastMinutesOf2026InBrasilia = new Date("2027-01-01T02:30:00Z");
+
 let backend: Server;
 let backendAnswer = "";
+
+beforeEach(() => {
+  jest.useFakeTimers({
+    now: lastMinutesOf2026InBrasilia,
+    doNotFake: ["nextTick", "queueMicrotask", "setImmediate", "clearImmediate", "setTimeout", "clearTimeout"],
+  });
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+});
 
 beforeAll(async () => {
   backend = createServer((_, response) => response.end(backendAnswer));
@@ -55,6 +68,64 @@ describe("DashboardCharts", () => {
     await renderChartsWith([{ ...activity, type_key: "trail_running" }]);
 
     expect(cardOf("Distância por atividade").getByText("trail_running")).toBeInTheDocument();
+  });
+
+  it("sums the distance of each month of the year in kilometres", async () => {
+    await renderChartsWith([
+      { ...activity, start_time_local: "2026-12-31 23:00:00", distance: 4500 },
+      { ...activity, start_time_local: "2026-11-20 07:00:00", distance: 3000 },
+      { ...activity, start_time_local: "2026-11-02 07:00:00", distance: 2500 },
+      { ...activity, start_time_local: "2025-11-02 07:00:00", distance: 9000 },
+      { ...activity, start_time_local: "2027-01-01 00:10:00", distance: 8000 },
+    ]);
+
+    expect(marksOf("Distância por mês")).toEqual(["Nov: 5,5 km", "Dez: 4,5 km"]);
+  });
+
+  it("fills a month without activities with zero", async () => {
+    await renderChartsWith([
+      { ...activity, start_time_local: "2026-05-10 07:00:00", distance: 2000 },
+      { ...activity, start_time_local: "2026-02-10 07:00:00", distance: 1000 },
+    ]);
+
+    expect(marksOf("Distância por mês")).toEqual([
+      "Fev: 1 km",
+      "Mar: 0 km",
+      "Abr: 0 km",
+      "Mai: 2 km",
+    ]);
+  });
+
+  it("labels each month with its short name", async () => {
+    await renderChartsWith([
+      { ...activity, start_time_local: "2026-01-10 07:00:00" },
+      { ...activity, start_time_local: "2026-12-10 07:00:00" },
+    ]);
+
+    const labels = "Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez".split(" ");
+    for (const label of labels) {
+      expect(cardOf("Distância por mês").getByText(label)).toBeInTheDocument();
+    }
+  });
+
+  it("keeps the month of the local start time at the month limits", async () => {
+    await renderChartsWith([
+      { ...activity, start_time_local: "2026-01-31 23:59:59", distance: 1000 },
+      { ...activity, start_time_local: "2026-02-01 00:00:00", distance: 2000 },
+    ]);
+
+    expect(marksOf("Distância por mês")).toEqual(["Jan: 1 km", "Fev: 2 km"]);
+  });
+
+  it("counts a missing distance as zero", async () => {
+    await renderChartsWith([
+      { ...activity, start_time_local: "2026-03-10 07:00:00", distance: 1000 },
+      { ...activity, start_time_local: "2026-03-11 07:00:00", distance: null },
+      { ...activity, start_time_local: "2026-04-11 07:00:00", distance: null },
+    ]);
+
+    expect(marksOf("Distância por atividade")).toEqual(["running: 1 km (100%)"]);
+    expect(marksOf("Distância por mês")).toEqual(["Mar: 1 km", "Abr: 0 km"]);
   });
 
   it.each([

@@ -1,5 +1,6 @@
 import BarChart from "@/components/BarChart";
 import Card from "@/components/Card";
+import ChartGrid from "@/components/ChartGrid";
 import PieChart from "@/components/PieChart";
 
 const monthlyDistances = [
@@ -32,10 +33,10 @@ export default function ComponentsPreview() {
       <Card title="Card">
         <p>Use o card para agrupar um conteúdo com o seu título.</p>
       </Card>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <ChartGrid>
         <BarChart title="Distância por mês" unit="km" items={monthlyDistances} />
         <PieChart title="Distância por atividade" unit="km" items={distancesByActivity} />
-      </div>
+      </ChartGrid>
     </main>
   );
 }

@@ -7,11 +7,13 @@ import { barGeometry, type Bar } from "@/lib/charts/barGeometry";
 import { chartDataStatus, chartStatusMessages } from "@/lib/charts/chartDataStatus";
 import type { ChartItem } from "@/lib/charts/chartItem";
 import { formatNumber } from "@/lib/charts/formatNumber";
+import { useElementWidth } from "@/lib/charts/useElementWidth";
 
 type BarChartProps = {
   title: string;
   unit: string;
   items: ChartItem[];
+  fitsCard?: boolean;
 };
 
 const centerOf = (bar: Bar) => bar.x + bar.width / 2;
@@ -24,11 +26,34 @@ function visiblePosition(bar: Bar, scrollBox: HTMLElement | null) {
   return clampToUnit((centerOf(bar) - scrollBox.scrollLeft) / scrollBox.clientWidth);
 }
 
-function BarPlot({ title, unit, items }: BarChartProps) {
+function ValueText({ bar, isUpright }: { bar: Bar; isUpright: boolean }) {
+  const x = centerOf(bar);
+  const y = bar.y - 6;
+  const placement = isUpright
+    ? { textAnchor: "start" as const, dy: 4, transform: `rotate(-90 ${x} ${y})` }
+    : { textAnchor: "middle" as const };
+
+  return (
+    <text
+      x={x}
+      y={y}
+      {...placement}
+      className="fill-foreground stroke-card stroke-4 [paint-order:stroke]"
+    >
+      {formatNumber(bar.item.value)}
+    </text>
+  );
+}
+
+function BarPlot({ title, unit, items, fitsCard = false }: BarChartProps) {
   const scrollBox = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [tooltipPosition, setTooltipPosition] = useState(0.5);
-  const { width, height, bandWidth, plotLeft, plotBottom, ticks, bars } = barGeometry(items);
+  const cardWidth = useElementWidth(scrollBox);
+  const { width, height, bandWidth, hasUprightValues, plotLeft, plotBottom, ticks, bars } = barGeometry(
+    items,
+    fitsCard ? cardWidth : undefined,
+  );
   const describe = ({ label, value }: ChartItem) => `${label}: ${formatNumber(value)} ${unit}`;
   const activeBar = activeIndex === null ? undefined : bars[activeIndex];
 
@@ -46,7 +71,7 @@ function BarPlot({ title, unit, items }: BarChartProps) {
       <p className="text-sm text-secondary-text">{unit}</p>
       <div className="relative pt-10">
         {activeBar && <ChartTooltip text={describe(activeBar.item)} position={tooltipPosition} />}
-        <div ref={scrollBox} onScroll={followScroll} className="overflow-x-auto">
+        <div ref={scrollBox} onScroll={followScroll} className={fitsCard ? "overflow-x-hidden" : "overflow-x-auto"}>
           <svg role="group" aria-label={title} width={width} height={height} className="text-xs">
             {ticks.map(({ value, y }) => (
               <g key={value}>
@@ -82,14 +107,7 @@ function BarPlot({ title, unit, items }: BarChartProps) {
                   height={bar.height}
                   className="fill-bar [clip-path:inset(0_round_4px_4px_0_0)]"
                 />
-                <text
-                  x={centerOf(bar)}
-                  y={bar.y - 6}
-                  textAnchor="middle"
-                  className="fill-foreground stroke-card stroke-4 [paint-order:stroke]"
-                >
-                  {formatNumber(bar.item.value)}
-                </text>
+                <ValueText bar={bar} isUpright={hasUprightValues} />
                 <text
                   x={centerOf(bar)}
                   y={plotBottom + 17}
@@ -107,13 +125,13 @@ function BarPlot({ title, unit, items }: BarChartProps) {
   );
 }
 
-export default function BarChart({ title, unit, items }: BarChartProps) {
+export default function BarChart({ title, unit, items, fitsCard }: BarChartProps) {
   const status = chartDataStatus(items);
 
   return (
     <Card title={title}>
       {status === "ready" ? (
-        <BarPlot title={title} unit={unit} items={items} />
+        <BarPlot title={title} unit={unit} items={items} fitsCard={fitsCard} />
       ) : (
         <p>{chartStatusMessages[status]}</p>
       )}

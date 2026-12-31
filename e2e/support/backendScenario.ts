@@ -29,6 +29,18 @@ export const detailedActivities = [
   { ...detailedActivity, activity_id: 21000000002, type_key: "cycling", distance: 2504.08 },
 ];
 
+const brasiliaYear = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Sao_Paulo",
+  year: "numeric",
+}).format(new Date());
+
+export const activitiesInEveryMonth = Array.from({ length: 12 }, (_, index) => ({
+  ...detailedActivity,
+  activity_id: 22000000001 + index,
+  start_time_local: `${brasiliaYear}-${String(index + 1).padStart(2, "0")}-10 07:00:00`,
+  distance: 100_500 + index * 1000,
+}));
+
 export const privateTexts = [
   "Volta no parque secreto",
   "Descrição particular",
