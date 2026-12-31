@@ -21,7 +21,7 @@ Until S1 creates `playwright.dev.config.ts`, `Run dev` has nothing to run. Lint 
   Where: `components/DashboardNotice.tsx`, `lib/backend/`
 - [x] **S4** The header says Dashboard - DASH-01..03
   Where: `components/NavLinks.tsx`, `__tests__/Header.test.tsx`, `e2e/layout.spec.ts`
-- [ ] **S5** Types without distance left out, legend and tooltip proven - DASH-08, DASH-09
+- [x] **S5** Types without distance left out, legend and tooltip proven - DASH-08, DASH-09
   Where: `lib/dashboard/distanceByActivity.ts`, `CLAUDE.md` (backend, `BACKEND_URL`, layout list)
 
 ## Checks
@@ -103,5 +103,5 @@ Proof: run e2e | fits the twelve months in the card without scrolling
 ## Handoff
 
 **Settled mid-build:** 2026-12-31, after S2 was shown - user: "mudar para layout de dois gráficos por linha na versão desktop"; DASH-20 already asks for it and moved from S5 to S2. The month chart without scroll (spec Q13) moved DASH-23 to S2 too
-**Dispatched:** none
-**Walked:** none
+**Dispatched:** Verifier, once, after `check_proofs.py` passes at the S5 commit
+**Walked:** 2026-12-31, on `next dev` with the real garmin_training_data on port 3000. The "Dashboard" link on `/components/preview` opens `/` and is underlined there. At 1280 px the two cards sit side by side: the pie shows running and walking, without strength_training, and its tooltip shows kilometres and percentage; the bars show Jan to Dez with Ago at 0, equal to sums computed apart from the app. At 375 px the cards stack, with every month in view and the values upright. No sign-in is needed. The loading, empty and failure states were seen only in the Playwright runs, with the stub backend

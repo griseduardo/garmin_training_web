@@ -71,6 +71,18 @@ describe("DashboardCharts", () => {
     ]);
   });
 
+  it("leaves out the types with no distance", async () => {
+    await renderChartsWith([
+      { ...activity, type_key: "strength_training", distance: 0 },
+      { ...activity, type_key: "yoga", distance: null },
+      { ...activity, type_key: "running", distance: 1000 },
+    ]);
+
+    const pieCard = cardOf("Distância por atividade");
+    expect(pieCard.getAllByRole("listitem")).toHaveLength(1);
+    expect(pieCard.getByRole("listitem")).toHaveTextContent("running100%");
+  });
+
   it("names each type with the key of the backend", async () => {
     await renderChartsWith([{ ...activity, type_key: "trail_running" }]);
 

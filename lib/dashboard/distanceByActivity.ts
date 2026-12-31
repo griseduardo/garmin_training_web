@@ -9,6 +9,7 @@ export function distanceByActivity(activities: Activity[]): ChartItem[] {
   }
 
   return [...metresByType]
+    .filter(([, metres]) => metres > 0)
     .map(([label, metres]) => ({ label, value: kilometresFrom(metres) }))
     .sort((left, right) => right.value - left.value || left.label.localeCompare(right.label));
 }

@@ -16,6 +16,17 @@ test("shows the distance of each activity type read from the backend", async ({ 
   await expect(page.getByRole("img", { name: "cycling: 2,5 km (25%)" })).toBeVisible();
 });
 
+const insideLargestSlice = { x: 120, y: 100 };
+
+test("shows the percentage in the legend and the kilometres in the tooltip", async ({ page, request }) => {
+  await setBackendScenario(request, { body: detailedActivities });
+  await page.goto("/");
+
+  await page.getByRole("img", { name: /^running/ }).hover({ position: insideLargestSlice });
+  await expect(page.getByRole("tooltip")).toHaveText("running: 7,5 km (75%)");
+  await expect(page.getByRole("main").getByRole("listitem")).toHaveText(["running75%", "cycling25%"]);
+});
+
 test("shows the dashboard heading and the two chart cards", async ({ page, request }) => {
   await setBackendScenario(request, { body: detailedActivities });
   await page.goto("/");
