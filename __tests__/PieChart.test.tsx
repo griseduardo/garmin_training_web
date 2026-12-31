@@ -113,6 +113,14 @@ describe("PieChart", () => {
     expect(screen.getByRole("img", { name: "Outros: 4 km (4%)" })).toBeInTheDocument();
   });
 
+  it("groups repeated items beyond eight items", () => {
+    const rest = { label: "Descanso", value: 10 };
+    renderChart([...itemsWithValues([20, 19, 18, 17, 16, 15]), rest, rest, rest]);
+
+    expect(screen.getAllByTestId("slice")).toHaveLength(8);
+    expect(screen.getByRole("img", { name: "Outros: 20 km (14,8%)" })).toBeInTheDocument();
+  });
+
   it.each([{ values: [] }, { values: [0, 0] }])(
     "shows the empty message instead of the slices: $values",
     ({ values }) => {
@@ -149,4 +157,19 @@ describe("PieChart", () => {
     act(() => running.blur());
     expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
   });
+
+  it.each([{ values: [60, 40] }, { values: [60, 40, 0] }])(
+    "hides the slice tooltip when its slice leaves the chart: $values",
+    ({ values }) => {
+      const { rerender } = renderChart(items);
+      fireEvent.pointerEnter(screen.getByRole("img", { name: "Natação: 25 km (25%)" }));
+
+      rerender(
+        <PieChart title="Distância por atividade" unit="km" items={itemsWithValues(values)} />,
+      );
+
+      expect(screen.getAllByTestId("slice")).toHaveLength(2);
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    },
+  );
 });

@@ -52,13 +52,15 @@ function SliceShape({ slice }: { slice: Slice }) {
 function PiePlot({ title, unit, items }: PieChartProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const slices = pieGeometry(items);
+  const activeSlice = activeIndex === null ? undefined : slices[activeIndex];
+  const isActiveSliceDrawn = activeSlice !== undefined && activeSlice.share > 0;
   const describe = ({ item, share }: Slice) =>
     `${item.label}: ${formatNumber(item.value)} ${unit} (${formatShare(share)})`;
   const deactivate = () => setActiveIndex(null);
 
   return (
     <div className="relative flex flex-wrap items-center gap-6 pt-10">
-      {activeIndex !== null && <ChartTooltip text={describe(slices[activeIndex])} position={0.5} />}
+      {isActiveSliceDrawn && <ChartTooltip text={describe(activeSlice)} position={0.5} />}
       <svg role="group" aria-label={title} width={DIAMETER} height={DIAMETER} className="shrink-0 overflow-visible">
         {slices.map(
           (slice, index) =>

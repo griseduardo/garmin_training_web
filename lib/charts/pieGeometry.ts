@@ -16,13 +16,18 @@ const sumOf = (values: number[]) => values.reduce((total, value) => total + valu
 function groupSmallestItems(items: ChartItem[]): ChartItem[] {
   if (items.length <= MAXIMUM_SLICES) return items;
 
-  const largestItems = new Set(
-    [...items].sort((left, right) => right.value - left.value).slice(0, MAXIMUM_SLICES - 1),
+  const largestIndexes = new Set(
+    [...items.keys()]
+      .sort((left, right) => items[right].value - items[left].value)
+      .slice(0, MAXIMUM_SLICES - 1),
   );
-  const otherValues = items.filter((item) => !largestItems.has(item)).map(({ value }) => value);
+  const isLargest = (_: ChartItem, index: number) => largestIndexes.has(index);
+  const otherValues = items
+    .filter((item, index) => !isLargest(item, index))
+    .map(({ value }) => value);
 
   return [
-    ...items.filter((item) => largestItems.has(item)),
+    ...items.filter(isLargest),
     { label: "Outros", value: Math.min(sumOf(otherValues), Number.MAX_VALUE) },
   ];
 }
