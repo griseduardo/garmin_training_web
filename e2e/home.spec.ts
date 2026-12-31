@@ -5,9 +5,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("shows the home page heading", async ({ page }) => {
-  await expect(
-    page.getByRole("heading", { level: 1, name: "To get started, edit the page.tsx file." }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Dashboard" })).toBeVisible();
 });
 
 test("applies Tailwind styles to the home page", async ({ page }) => {

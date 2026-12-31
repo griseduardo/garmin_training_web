@@ -1,15 +1,14 @@
 import { defineConfig, devices } from "@playwright/test";
-
-const baseURL = "http://localhost:4000";
+import { appServer, stubBackendServer } from "./e2e/support/servers";
 
 export default defineConfig({
   testDir: "./e2e",
+  testIgnore: "**/dev/**",
   forbidOnly: Boolean(process.env.CI),
-  use: { baseURL },
+  use: { baseURL: appServer.url },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
-  webServer: {
-    command: "npm run build && npm run start -- --port 4000",
-    url: baseURL,
-    timeout: 180_000,
-  },
+  webServer: [
+    stubBackendServer,
+    { ...appServer, command: "npm run build && npm run start -- --port 4000" },
+  ],
 });

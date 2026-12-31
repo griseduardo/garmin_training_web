@@ -37,3 +37,6 @@ jobs:
 
       - name: End-to-end tests
         run: docker compose run --rm -e CI=true web npm run test:e2e
+
+      - name: Development server privacy test
+        run: docker compose run --rm -v /app/.next -e CI=true web npx playwright test --config playwright.dev.config.ts

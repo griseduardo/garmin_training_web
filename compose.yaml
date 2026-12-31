@@ -6,6 +6,10 @@ services:
       context: .
       dockerfile: Dockerfile.dev
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      BACKEND_URL: http://backend.localhost:3000
+    extra_hosts:
+      - "backend.localhost:host-gateway"
     ports:
       - "4000:4000"
     volumes:
