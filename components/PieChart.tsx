@@ -59,7 +59,7 @@ function PiePlot({ title, unit, items }: PieChartProps) {
   return (
     <div className="relative flex flex-wrap items-center gap-6 pt-10">
       {activeIndex !== null && <ChartTooltip text={describe(slices[activeIndex])} position={0.5} />}
-      <svg role="group" aria-label={title} width={DIAMETER} height={DIAMETER} className="shrink-0">
+      <svg role="group" aria-label={title} width={DIAMETER} height={DIAMETER} className="shrink-0 overflow-visible">
         {slices.map(
           (slice, index) =>
             slice.share > 0 && (

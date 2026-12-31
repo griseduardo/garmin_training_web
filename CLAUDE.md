@@ -2,7 +2,7 @@
 
 ## Overview
 
-`garmin_training_web` is the Next.js 16 front end (App Router, TypeScript, Tailwind 4) for the Garmin training data served by [garmin_training_data](https://github.com/griseduardo/garmin_training_data). For now it holds only the page create-next-app generates; the integration with the backend comes in later issues. Everything runs in Docker Compose: the `web` service is built from `Dockerfile.dev` on the official Playwright image (Node 26 and the browsers), with the repository mounted at `/app` and `node_modules` and `.next` in Docker volumes.
+`garmin_training_web` is the Next.js 16 front end (App Router, TypeScript, Tailwind 4) for the Garmin training data served by [garmin_training_data](https://github.com/griseduardo/garmin_training_data). For now it holds the page create-next-app generates and the first shared components, shown with sample data on `/components/preview`; the integration with the backend comes in later issues. Everything runs in Docker Compose: the `web` service is built from `Dockerfile.dev` on the official Playwright image (Node 26 and the browsers), with the repository mounted at `/app` and `node_modules` and `.next` in Docker volumes.
 
 ## Commands
 
@@ -21,7 +21,9 @@ Run every command from the repository root.
 
 ## Layout
 
-- `app` - App Router pages, layout and global styles.
+- `app` - App Router pages, layout and global styles. `app/globals.css` holds every design color, for the light and the dark theme, as CSS variables exposed as Tailwind colors.
+- `components` - shared components: `Header`, `Footer`, `Card`, `BarChart`, `PieChart` and the parts they use. The root layout shows the header and the footer on every page; new navigation links go in `components/NavLinks.tsx`.
+- `lib/charts` - pure functions that validate, scale and format chart data; the charts draw their own SVG, with no chart library.
 - `__tests__` - Jest and Testing Library tests (`*.test.tsx`).
 - `e2e` - Playwright tests (`*.spec.ts`); Playwright builds and starts the app on port 4000 by itself.
 - `.specs` - spec-driven feature specs; the decision log `.specs/STATE.md` and each feature's `proofs.md` and `verification.md` are local files that git ignores.
@@ -29,6 +31,7 @@ Run every command from the repository root.
 ## Conventions
 
 - Code, file names, commit messages and branch names are in English.
+- Texts the user sees are in Brazilian Portuguese, and numbers follow the pt-BR format.
 - No comments in code: names and small single-purpose components and functions carry the meaning.
 - Code, configs and tests are TypeScript (`.ts`, `.tsx`); the only `.mjs` file is the generated `eslint.config.mjs`.
 - Read the Next.js docs of the installed version before using a Next.js API: `docker compose run --rm web ls node_modules/next/dist/docs` (see `AGENTS.md`).

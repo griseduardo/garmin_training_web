@@ -19,7 +19,7 @@ Playwright runs the production build before its tests, so the `Build` line has n
   Where: `components/BarChart.tsx`, `components/ChartTooltip.tsx`, `lib/charts/`, `__tests__/BarChart.test.tsx`
 - [x] **S4** Pie chart, shown in the preview - UI-18..24
   Where: `components/PieChart.tsx`, `lib/charts/pieGeometry.ts`, `__tests__/PieChart.test.tsx`
-- [ ] **S5** Complete preview, responsive in both themes - UI-01, UI-25, UI-27, UI-28, UI-30
+- [x] **S5** Complete preview, responsive in both themes - UI-01, UI-25, UI-27, UI-28, UI-30
   Where: `app/components/preview/page.tsx`, `e2e/preview.spec.ts`, `CLAUDE.md` (overview and layout list)
 
 ## Checks
@@ -120,4 +120,4 @@ Proof: run e2e | stacks the charts on mobile and places them side by side on des
 
 **Settled mid-build:** none
 **Dispatched:** none
-**Walked:** none
+**Walked:** 2026-12-31, on the production build. `/`: header, footer and "Início" underlined. Unknown address: the Next.js 404 page between header and footer, and "Início" goes back to `/`. `/components/preview`: the notice, the card and both charts in the light and dark themes and at 375 px; Tab reaches each bar and slice and shows its tooltip; a tap on the last bar at 375 px shows "Dez: 63 km" inside the card. No sign-in or stored data is needed.
