@@ -1,4 +1,20 @@
+import BarChart from "@/components/BarChart";
 import Card from "@/components/Card";
+
+const monthlyDistances = [
+  { label: "Jan", value: 82 },
+  { label: "Fev", value: 74 },
+  { label: "Mar", value: 96 },
+  { label: "Abr", value: 110 },
+  { label: "Mai", value: 128 },
+  { label: "Jun", value: 90 },
+  { label: "Jul", value: 65 },
+  { label: "Ago", value: 42 },
+  { label: "Set", value: 68 },
+  { label: "Out", value: 55 },
+  { label: "Nov", value: 81 },
+  { label: "Dez", value: 63 },
+];
 
 export default function ComponentsPreview() {
   return (
@@ -8,6 +24,9 @@ export default function ComponentsPreview() {
       <Card title="Card">
         <p>Use o card para agrupar um conteúdo com o seu título.</p>
       </Card>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <BarChart title="Distância por mês" unit="km" items={monthlyDistances} />
+      </div>
     </main>
   );
 }
