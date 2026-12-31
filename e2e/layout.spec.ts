@@ -26,21 +26,21 @@ test("opens the home page from the app name", async ({ page }) => {
   await expect(page).toHaveURL("/");
 });
 
-test("opens the home page from the Início link", async ({ page }) => {
+test("opens the dashboard from the Dashboard link", async ({ page }) => {
   await page.goto(unknownAddress);
-  await page.getByRole("link", { name: "Início" }).click();
+  await page.getByRole("link", { name: "Dashboard" }).click();
 
   await expect(page).toHaveURL("/");
 });
 
-test("underlines the Início link only on the home page", async ({ page }) => {
-  const homeLink = page.getByRole("link", { name: "Início" });
+test("underlines the Dashboard link only on the dashboard", async ({ page }) => {
+  const dashboardLink = page.getByRole("link", { name: "Dashboard" });
 
   await page.goto("/");
-  await expect(homeLink).toHaveCSS("border-bottom-color", "rgb(255, 255, 255)");
+  await expect(dashboardLink).toHaveCSS("border-bottom-color", "rgb(255, 255, 255)");
 
   await page.goto(unknownAddress);
-  await expect(homeLink).toHaveCSS("border-bottom-color", "rgba(0, 0, 0, 0)");
+  await expect(dashboardLink).toHaveCSS("border-bottom-color", "rgba(0, 0, 0, 0)");
 });
 
 test("shows the app name in the browser tab", async ({ page }) => {

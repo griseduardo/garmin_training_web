@@ -19,7 +19,7 @@ Until S1 creates `playwright.dev.config.ts`, `Run dev` has nothing to run. Lint 
   Where: `lib/dashboard/distanceByMonth.ts`, `lib/dashboard/currentYear.ts`, `lib/dashboard/chartTitles.ts`, `components/ChartGrid.tsx`, `components/DashboardCharts.tsx`, `app/components/preview/page.tsx`, `components/BarChart.tsx`, `lib/charts/`, `jest.setup.ts`
 - [x] **S3** Loading, empty and failure are told apart, with fresh data on each opening - DASH-06, DASH-15..17
   Where: `components/DashboardNotice.tsx`, `lib/backend/`
-- [ ] **S4** The header says Dashboard - DASH-01..03
+- [x] **S4** The header says Dashboard - DASH-01..03
   Where: `components/NavLinks.tsx`, `__tests__/Header.test.tsx`, `e2e/layout.spec.ts`
 - [ ] **S5** Types without distance left out, legend and tooltip proven - DASH-08, DASH-09
   Where: `lib/dashboard/distanceByActivity.ts`, `CLAUDE.md` (backend, `BACKEND_URL`, layout list)

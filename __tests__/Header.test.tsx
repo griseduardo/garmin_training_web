@@ -16,22 +16,22 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: "Garmin Training" })).toHaveAttribute("href", "/");
   });
 
-  it("offers Início as the only navigation link", () => {
+  it("offers Dashboard as the only navigation link", () => {
     renderHeaderAt("/");
 
     const links = within(screen.getByRole("navigation")).getAllByRole("link");
 
     expect(links).toHaveLength(1);
-    expect(links[0]).toHaveAccessibleName("Início");
+    expect(links[0]).toHaveAccessibleName("Dashboard");
     expect(links[0]).toHaveAttribute("href", "/");
   });
 
   it.each([
     { pathname: "/", current: "page" },
     { pathname: "/components/preview", current: null },
-  ])("marks the Início link as current only on the home page: $pathname", ({ pathname, current }) => {
+  ])("marks the Dashboard link as current only on the dashboard: $pathname", ({ pathname, current }) => {
     renderHeaderAt(pathname);
 
-    expect(screen.getByRole("link", { name: "Início" }).getAttribute("aria-current")).toBe(current);
+    expect(screen.getByRole("link", { name: "Dashboard" }).getAttribute("aria-current")).toBe(current);
   });
 });
